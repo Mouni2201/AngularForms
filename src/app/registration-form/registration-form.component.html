@@ -1,0 +1,93 @@
+<!-- <div class="container p4 text-primary">
+<label for="Studentid"></label>
+<input type="text" id="Studentid" placeholder="Enter Student ID">
+</div> -->
+
+
+<!-- <div class="container mt-5">
+
+
+    <div  class="row">
+        <div  class="col-md-10">
+            <div  class="card h-100">
+                <div  class="card-header bg-primary text-white"> Customer Registration Page
+                </div>
+                <div  class="card-body">
+                    <form  novalidate="" class="ng-untouched ng-pristine ng-valid">
+                        <div  class="mb-3 row"><label 
+                                for="name" class="col-sm-3 col-form-label">Name</label>
+                            <div  class="col-sm-9"><input 
+                                    type="text" id="name" placeholder="Enter your name" class="form-control"></div>
+                        </div>
+                        <div  class="mb-3 row"><label 
+                                for="email" class="col-sm-3 col-form-label">Email</label>
+                            <div  class="col-sm-9"><input 
+                                    type="email" id="email" placeholder="Enter your email" class="form-control"></div>
+                        </div>
+                        <div  class="mb-3 row"><label 
+                                for="password" class="col-sm-3 col-form-label">Password</label>
+                            <div  class="col-sm-9"><input 
+                                    type="text" id="password" placeholder="Enter your Password" class="form-control">
+                            </div>
+                        </div>
+                        <div  class="mb-3 row"><label 
+                                for="message" class="col-sm-3 col-form-label">Message</label>
+                            <div  class="col-sm-9"><textarea 
+                                    id="message" rows="4" placeholder="Enter your personal details"
+                                    class="form-control"></textarea></div>
+                        </div>
+                        <div  class="row">
+                            <div  class="col-sm-9 offset-sm-3"><button
+                                     type="submit" class="btn btn-primary btn-block"> Submit
+                                </button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- touched, untouched, pristine, dirty, valid and unvalid -->
+ <!-- simple html code
+<input type="text">
+<span>please enter your name</span> -->
+
+
+<!-- <input type="text"    email>  email-format
+<input type="text"    password>  email-format
+<input type="text"    minlength="4" maxlength="10">  email-format -->
+
+
+<!-- you touched and not entering the data -->
+<div style="padding: 100px;margin-left: 200px;">
+
+<form>
+<label>FirstName*:</label>
+<!-- * is must and should fill mandatory -->
+<input name="StudentName" type="text" ngModel #stuName="ngModel" required/>
+<!-- here ngModel is going to assign the #stuName(local refernece) we will get the all stages(touched, untouched, etc) -->
+<br/>
+<!-- By using ngIf here to handle the textbox is touched or untouched -->
+<!-- <span *ngIf="stuName.touched && stuName.pristine">please enter your name</span> -->
+<!-- above statement is touched but didn't dirty, but when you touched and write in textbox it will be dirtyand removed -->
+<!-- how to mention invalid position- by using required we can make it as invalid -->
+ <!-- these validations are not required for optional must and should for mandatory fields only -->
+
+<!-- <span *ngIf="stuName.touched && stuName.invalid">please enter your name</span> -->
+<span *ngIf="stuName.touched && stuName.errors?.['required']">please enter your name</span>
+<br/>
+
+<label>Email *:</label>
+<input name="StudentEmail" type="text" ngModel #stuEmail="ngModel" email required=""/>
+<br/>
+<span *ngIf="stuEmail.touched && stuEmail.errors?.['email']">please enter your email</span>
+</form>
+
+<button (click)="DetailsAboutStudentName(stuName, stuEmail)">ClickMe</button>
+
+</div>
+
+
+
+
