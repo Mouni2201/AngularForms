@@ -8,12 +8,16 @@ import { NgModel } from '@angular/forms';
 })
 export class RegistrationFormComponent {
 
-  DetailsAboutStudentName(studentDetails:NgModel, stuEmail:NgModel){
-    console.log(studentDetails);  //object
-    console.log(studentDetails.errors); //errors
+  DetailsAboutStudentName(studentDetails:NgModel, stuEmail:NgModel, StudentMessage:NgModel){
+    // console.log(studentDetails);  //object
+    // console.log(studentDetails.errors); //errors
 
-     console.log(stuEmail);  //object
-    console.log(stuEmail.errors); //errors
+    //  console.log(stuEmail);  //object
+    // console.log(stuEmail.errors); //errors
+    console.log(StudentMessage);
     
+  }
+  DetailsAboutForm(registrationForm:any){
+    console.log(registrationForm);
   }
 }
